@@ -1,12 +1,12 @@
-import { Link } from "@tanstack/react-router";
+import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 const links = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Home", end: true },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/products", label: "Products" },
-] as const;
+];
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -46,15 +46,20 @@ export function SiteNav() {
 
         <nav className="hidden md:flex items-center gap-8">
           {links.map((l) => (
-            <Link
+            <NavLink
               key={l.to}
               to={l.to}
-              className="text-sm text-cream/85 hover:text-[color:var(--gold)] transition-colors"
-              activeProps={{ className: "text-[color:var(--gold)]" }}
-              activeOptions={{ exact: l.to === "/" }}
+              end={l.end}
+              className={({ isActive }) =>
+                `text-sm transition-colors ${
+                  isActive
+                    ? "text-[color:var(--gold)]"
+                    : "text-cream/85 hover:text-[color:var(--gold)]"
+                }`
+              }
             >
               {l.label}
-            </Link>
+            </NavLink>
           ))}
           <a
             href="tel:3212178228"

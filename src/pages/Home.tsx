@@ -1,22 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { CinematicLoader } from "../components/CinematicLoader";
 import { Reveal } from "../components/Reveal";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Wellness Fusion | Massage Therapy & Nutritional Coaching | Orlando, FL" },
-      {
-        name: "description",
-        content:
-          "Heal. Nourish. Transform. Licensed massage therapy, nutritional coaching, and health coaching with Michael Iadarola, LMT in Orlando, FL.",
-      },
-    ],
-  }),
-  component: Home,
-});
+import { useSeo } from "../lib/seo";
 
 const services = [
   {
@@ -79,7 +66,12 @@ function StatCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <span ref={ref}>0{suffix}</span>;
 }
 
-function Home() {
+export default function Home() {
+  useSeo({
+    title: "Wellness Fusion | Massage Therapy & Nutritional Coaching | Orlando, FL",
+    description:
+      "Heal. Nourish. Transform. Licensed massage therapy, nutritional coaching, and health coaching with Michael Iadarola, LMT in Orlando, FL.",
+  });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -90,7 +82,6 @@ function Home() {
     <>
       {loading && <CinematicLoader onDone={() => setLoading(false)} />}
 
-      {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center text-center text-cream overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -127,7 +118,6 @@ function Home() {
         </div>
       </section>
 
-      {/* WHO IS MICHAEL */}
       <section className="py-24 container-x grid md:grid-cols-2 gap-12 items-center">
         <Reveal className="flex justify-center">
           <div className="w-72 h-72 rounded-full overflow-hidden ring-4 ring-[color:var(--gold)]/40 bg-gradient-to-br from-[color:var(--sage)]/40 to-[color:var(--forest)]/40 flex items-center justify-center">
@@ -150,7 +140,6 @@ function Home() {
         </Reveal>
       </section>
 
-      {/* SERVICES GRID */}
       <section className="py-24 bg-[color:var(--cream)]">
         <div className="container-x">
           <Reveal className="text-center mb-14">
@@ -173,7 +162,6 @@ function Home() {
         </div>
       </section>
 
-      {/* WHY + STATS */}
       <section className="py-24 bg-[color:var(--forest)] text-cream">
         <div className="container-x grid md:grid-cols-2 gap-12 items-center">
           <Reveal>
@@ -201,7 +189,6 @@ function Home() {
         </div>
       </section>
 
-      {/* FEATURED PRODUCTS */}
       <section className="py-24 container-x">
         <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
@@ -235,7 +222,6 @@ function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
       <section className="py-24 bg-[color:var(--charcoal)] text-cream overflow-hidden">
         <div className="container-x mb-10">
           <p className="uppercase tracking-widest text-xs text-[color:var(--gold)] mb-3">Testimonials</p>

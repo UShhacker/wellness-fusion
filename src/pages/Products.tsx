@@ -1,77 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
-
-export const Route = createFileRoute("/products")({
-  head: () => ({
-    meta: [
-      { title: "Purium Products | Wellness Fusion Orlando" },
-      {
-        name: "description",
-        content:
-          "USDA Organic, glyphosate-tested Purium superfoods — Power Shake, Biome Medic, Bio Fruit, and more.",
-      },
-    ],
-  }),
-  component: Products,
-});
+import { useSeo } from "../lib/seo";
 
 type Cat = "all" | "detox" | "super" | "kits";
 
 const productList: { name: string; desc: string; tags: string[]; cat: Exclude<Cat, "all"> }[] = [
-  {
-    name: "Biome Medic",
-    desc: "Supports gut health by detoxifying glyphosate, rebuilding beneficial bacteria, and restoring the microbiome.",
-    tags: ["Detox Glyphosate", "Digestion", "Immunity"],
-    cat: "detox",
-  },
-  {
-    name: "Purium Power Shake",
-    desc: "12 powerhouse organic ingredients — spirulina, wheatgrass, oat, quinoa, chia and more. Fully USDA Organic, glyphosate tested.",
-    tags: ["USDA Organic", "Real-food vitamins", "Daily nutrition"],
-    cat: "super",
-  },
-  {
-    name: "Bio Fruit",
-    desc: "Antioxidant-rich organic fruit superfood blend.",
-    tags: ["Antioxidants", "Organic"],
-    cat: "super",
-  },
-  {
-    name: "Juice Bar Bag",
-    desc: "Complete juice cleanse kit: Coco-Hydrate, Can't Beet This, Bio-Fruit, Carrot Juice, Green Spectrum, Aloe Digest. Each serving just over $1.",
-    tags: ["Cleanse", "Hydration", "Detox"],
-    cat: "kits",
-  },
-  {
-    name: "Can't Beet This",
-    desc: "Beet-based superfood for circulation and stamina.",
-    tags: ["Energy", "Circulation"],
-    cat: "super",
-  },
-  {
-    name: "Green Spectrum (Lemon)",
-    desc: "Refreshing greens blend with bright lemon notes.",
-    tags: ["Greens", "Daily"],
-    cat: "super",
-  },
+  { name: "Biome Medic", desc: "Supports gut health by detoxifying glyphosate, rebuilding beneficial bacteria, and restoring the microbiome.", tags: ["Detox Glyphosate", "Digestion", "Immunity"], cat: "detox" },
+  { name: "Purium Power Shake", desc: "12 powerhouse organic ingredients — spirulina, wheatgrass, oat, quinoa, chia and more. Fully USDA Organic, glyphosate tested.", tags: ["USDA Organic", "Real-food vitamins", "Daily nutrition"], cat: "super" },
+  { name: "Bio Fruit", desc: "Antioxidant-rich organic fruit superfood blend.", tags: ["Antioxidants", "Organic"], cat: "super" },
+  { name: "Juice Bar Bag", desc: "Complete juice cleanse kit: Coco-Hydrate, Can't Beet This, Bio-Fruit, Carrot Juice, Green Spectrum, Aloe Digest. Each serving just over $1.", tags: ["Cleanse", "Hydration", "Detox"], cat: "kits" },
+  { name: "Can't Beet This", desc: "Beet-based superfood for circulation and stamina.", tags: ["Energy", "Circulation"], cat: "super" },
+  { name: "Green Spectrum (Lemon)", desc: "Refreshing greens blend with bright lemon notes.", tags: ["Greens", "Daily"], cat: "super" },
 ];
 
 const promise = [
-  "Compostable Packaging",
-  "USDA Certified Organic",
-  "Regenerative Agriculture",
-  "No additives, no fillers",
-  "Cellular Regeneration",
-  "60-Day Money-Back Guarantee",
-  "Vegan & Gluten Free",
-  "Raw & Kosher Disclosure",
-  "NonGMO & Organic Disclosure",
-  "Glyphosate (Roundup) Detox",
-  "Superfoods for Families",
-  "Changing Lives through Nutrition",
-  "Integrity",
-  "Nutrient Density with Enzymes",
+  "Compostable Packaging", "USDA Certified Organic", "Regenerative Agriculture",
+  "No additives, no fillers", "Cellular Regeneration", "60-Day Money-Back Guarantee",
+  "Vegan & Gluten Free", "Raw & Kosher Disclosure", "NonGMO & Organic Disclosure",
+  "Glyphosate (Roundup) Detox", "Superfoods for Families", "Changing Lives through Nutrition",
+  "Integrity", "Nutrient Density with Enzymes",
 ];
 
 const filters: { key: Cat; label: string }[] = [
@@ -81,15 +29,17 @@ const filters: { key: Cat; label: string }[] = [
   { key: "kits", label: "Bundles & Kits" },
 ];
 
-function Products() {
+export default function Products() {
+  useSeo({
+    title: "Purium Products | Wellness Fusion Orlando",
+    description: "USDA Organic, glyphosate-tested Purium superfoods — Power Shake, Biome Medic, Bio Fruit, and more.",
+  });
   const [cat, setCat] = useState<Cat>("all");
   const visible = productList.filter((p) => cat === "all" || p.cat === cat);
 
   return (
     <>
-      {/* Hero with particles */}
       <section className="relative pt-32 pb-24 bg-[color:var(--charcoal)] text-cream overflow-hidden">
-        {/* Particles */}
         {Array.from({ length: 30 }).map((_, i) => {
           const size = 4 + (i % 5) * 2;
           const left = (i * 37) % 100;
@@ -102,10 +52,7 @@ function Products() {
               key={i}
               className="absolute rounded-full opacity-50"
               style={{
-                width: size,
-                height: size,
-                left: `${left}%`,
-                top: `${top}%`,
+                width: size, height: size, left: `${left}%`, top: `${top}%`,
                 background: gold ? "var(--gold)" : "var(--sage)",
                 animation: `float ${dur}s ease-in-out ${delay}s infinite alternate`,
               }}
@@ -123,7 +70,6 @@ function Products() {
         </div>
       </section>
 
-      {/* Filters + Grid */}
       <section className="py-20 container-x">
         <div className="flex flex-wrap gap-2 mb-10">
           {filters.map((f) => (
@@ -170,7 +116,6 @@ function Products() {
         </div>
       </section>
 
-      {/* Why Purium */}
       <section className="py-24 bg-[color:var(--cream)]">
         <div className="container-x">
           <Reveal className="mb-10 text-center">
@@ -192,29 +137,18 @@ function Products() {
         </div>
       </section>
 
-      {/* Value Card */}
       <section className="py-20 container-x">
         <Reveal className="max-w-2xl mx-auto rounded-3xl bg-[color:var(--forest)] text-cream p-10 text-center">
           <p className="uppercase tracking-widest text-xs text-[color:var(--gold)] mb-3">Preferred Customer Value</p>
           <h2 className="font-display text-3xl mb-6">It's not the cost — it's the value.</h2>
           <div className="grid grid-cols-3 gap-4">
-            <div>
-              <div className="font-display text-4xl text-[color:var(--gold)]">30</div>
-              <p className="text-xs text-cream/70 mt-1">Day Supply</p>
-            </div>
-            <div>
-              <div className="font-display text-4xl text-[color:var(--gold)]">$12.83</div>
-              <p className="text-xs text-cream/70 mt-1">Per Day</p>
-            </div>
-            <div>
-              <div className="font-display text-4xl text-[color:var(--gold)]">$4.28</div>
-              <p className="text-xs text-cream/70 mt-1">Per Meal</p>
-            </div>
+            <div><div className="font-display text-4xl text-[color:var(--gold)]">30</div><p className="text-xs text-cream/70 mt-1">Day Supply</p></div>
+            <div><div className="font-display text-4xl text-[color:var(--gold)]">$12.83</div><p className="text-xs text-cream/70 mt-1">Per Day</p></div>
+            <div><div className="font-display text-4xl text-[color:var(--gold)]">$4.28</div><p className="text-xs text-cream/70 mt-1">Per Meal</p></div>
           </div>
         </Reveal>
       </section>
 
-      {/* Glyphosate Education */}
       <section className="py-24 bg-[color:var(--charcoal)] text-cream">
         <div className="container-x grid md:grid-cols-2 gap-12 items-start">
           <Reveal>
@@ -250,7 +184,6 @@ function Products() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-20 bg-[color:var(--gold)] text-center text-[color:var(--charcoal)]">
         <Reveal>
           <h2 className="font-display text-4xl md:text-5xl">Ready to transform your health?</h2>
@@ -258,9 +191,9 @@ function Products() {
             <a href="tel:3212178228" className="rounded-full bg-[color:var(--charcoal)] text-cream px-8 py-3 font-medium hover:scale-105 transition-transform">
               Contact Michael
             </a>
-            <a href="/services" className="rounded-full border border-[color:var(--charcoal)] px-8 py-3 font-medium hover:bg-[color:var(--charcoal)] hover:text-cream transition">
+            <Link to="/services" className="rounded-full border border-[color:var(--charcoal)] px-8 py-3 font-medium hover:bg-[color:var(--charcoal)] hover:text-cream transition">
               Learn About Services
-            </a>
+            </Link>
           </div>
         </Reveal>
       </section>

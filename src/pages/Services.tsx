@@ -1,20 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Reveal } from "../components/Reveal";
-
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Massage, Nutritional & Health Coaching | Wellness Fusion" },
-      {
-        name: "description",
-        content:
-          "Therapeutic massage, whole-food nutritional coaching with Purium, and integrative health coaching in Orlando, FL.",
-      },
-    ],
-  }),
-  component: Services,
-});
+import { useSeo } from "../lib/seo";
 
 const purium = [
   "Compostable Packaging",
@@ -28,18 +14,9 @@ const purium = [
 ];
 
 const faqs = [
-  {
-    q: "How long is a typical massage session?",
-    a: "Sessions range from 60 to 90 minutes depending on your goals.",
-  },
-  {
-    q: "Do I need to commit to a Purium plan to work with you?",
-    a: "No. Nutritional coaching is built around your lifestyle — Purium is one tool, not a requirement.",
-  },
-  {
-    q: "Do you accept insurance?",
-    a: "Services are private-pay; receipts can be provided for HSA/FSA reimbursement where applicable.",
-  },
+  { q: "How long is a typical massage session?", a: "Sessions range from 60 to 90 minutes depending on your goals." },
+  { q: "Do I need to commit to a Purium plan to work with you?", a: "No. Nutritional coaching is built around your lifestyle — Purium is one tool, not a requirement." },
+  { q: "Do you accept insurance?", a: "Services are private-pay; receipts can be provided for HSA/FSA reimbursement where applicable." },
 ];
 
 function Accordion() {
@@ -70,10 +47,14 @@ function Accordion() {
   );
 }
 
-function Services() {
+export default function Services() {
+  useSeo({
+    title: "Services — Massage, Nutritional & Health Coaching | Wellness Fusion",
+    description:
+      "Therapeutic massage, whole-food nutritional coaching with Purium, and integrative health coaching in Orlando, FL.",
+  });
   return (
     <>
-      {/* Hero */}
       <section
         className="pt-32 pb-20 text-center"
         style={{
@@ -90,7 +71,6 @@ function Services() {
         </div>
       </section>
 
-      {/* Service 1 */}
       <section className="py-24 container-x grid md:grid-cols-2 gap-12 items-center">
         <Reveal>
           <p className="text-[color:var(--gold)] text-sm uppercase tracking-widest mb-2">01 — Massage Therapy</p>
@@ -113,7 +93,6 @@ function Services() {
         </Reveal>
       </section>
 
-      {/* Service 2 */}
       <section className="py-24 bg-[color:var(--cream)]">
         <div className="container-x grid md:grid-cols-2 gap-12 items-center">
           <Reveal delay={0.15} className="md:order-2">
@@ -144,7 +123,6 @@ function Services() {
         </div>
       </section>
 
-      {/* Service 3 */}
       <section className="py-24 container-x grid md:grid-cols-2 gap-12 items-center">
         <Reveal>
           <p className="text-[color:var(--gold)] text-sm uppercase tracking-widest mb-2">03 — Health Coaching</p>
@@ -161,7 +139,6 @@ function Services() {
         </Reveal>
       </section>
 
-      {/* FAQ */}
       <section className="py-24 bg-[color:var(--cream)]">
         <div className="container-x max-w-2xl">
           <Reveal className="mb-8">
@@ -171,7 +148,6 @@ function Services() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-20 bg-[color:var(--forest)] text-cream text-center">
         <Reveal>
           <h2 className="font-display text-4xl md:text-5xl">Contact for Personalized Pricing</h2>
