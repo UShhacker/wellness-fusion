@@ -1,19 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "../components/Reveal";
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Michael Iadarola, LMT | Wellness Fusion Orlando" },
-      {
-        name: "description",
-        content:
-          "Meet Michael Iadarola, LMT — Physical Medicine & Rehabilitation specialist, nutritional and health coach in Orlando, FL. NPI 1003160268.",
-      },
-    ],
-  }),
-  component: About,
-});
+import { useSeo } from "../lib/seo";
 
 const certs = [
   "Licensed Massage Therapist (LMT)",
@@ -28,10 +14,14 @@ const pillars = [
   { n: "03", title: "Build Sustainable Habits", text: "Real change comes from small, consistent steps you can keep." },
 ];
 
-function About() {
+export default function About() {
+  useSeo({
+    title: "About Michael Iadarola, LMT | Wellness Fusion Orlando",
+    description:
+      "Meet Michael Iadarola, LMT — Physical Medicine & Rehabilitation specialist, nutritional and health coach in Orlando, FL. NPI 1003160268.",
+  });
   return (
     <>
-      {/* Split Hero */}
       <section className="grid md:grid-cols-2 min-h-[80vh] pt-20">
         <div className="bg-[color:var(--forest)] text-cream flex items-center px-8 md:px-16 py-20">
           <div>
@@ -57,7 +47,6 @@ function About() {
         </div>
       </section>
 
-      {/* Bio */}
       <section className="py-24 container-x max-w-3xl">
         <Reveal>
           <p className="uppercase tracking-widest text-xs text-[color:var(--forest)] mb-3">Bio</p>
@@ -80,7 +69,6 @@ function About() {
         </Reveal>
       </section>
 
-      {/* Certifications */}
       <section className="py-24 bg-[color:var(--cream)]">
         <div className="container-x">
           <Reveal className="mb-10">
@@ -101,7 +89,6 @@ function About() {
         </div>
       </section>
 
-      {/* Pillars */}
       <section className="py-24 container-x">
         <Reveal className="mb-12">
           <p className="uppercase tracking-widest text-xs text-[color:var(--forest)] mb-3">My Approach</p>
@@ -120,7 +107,6 @@ function About() {
         </div>
       </section>
 
-      {/* Office Hours */}
       <section className="py-24 bg-[color:var(--cream)]">
         <div className="container-x max-w-2xl">
           <Reveal>
@@ -136,7 +122,6 @@ function About() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="bg-[color:var(--gold)] py-20 text-center">
         <Reveal>
           <h2 className="font-display text-4xl md:text-5xl text-[color:var(--charcoal)]">
