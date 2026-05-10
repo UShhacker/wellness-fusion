@@ -6,6 +6,7 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/products", label: "Products" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export function SiteNav() {
@@ -39,7 +40,7 @@ export function SiteNav() {
             />
             <path d="M12 6v14" stroke="var(--gold)" strokeWidth="1.2" />
           </svg>
-          <span className="font-display text-lg text-black tracking-wide">
+          <span className={`font-display text-lg tracking-wide transition-colors ${scrolled ? "text-white" : "text-black"}`}>
             Wellness Fusion
           </span>
         </Link>
@@ -54,7 +55,7 @@ export function SiteNav() {
                 `text-sm transition-colors ${
                   isActive
                     ? "text-[color:var(--gold)]"
-                    : "text-black/85 hover:text-[color:var(--gold)]"
+                    : scrolled ? "text-white/85 hover:text-[color:var(--gold)]" : "text-black/85 hover:text-[color:var(--gold)]"
                 }`
               }
             >
@@ -70,7 +71,7 @@ export function SiteNav() {
         </nav>
 
         <button
-          className="md:hidden text-black"
+          className={`md:hidden transition-colors ${scrolled ? "text-white" : "text-black"}`}
           aria-label="Open menu"
           onClick={() => setOpen((o) => !o)}
         >
