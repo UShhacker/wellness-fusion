@@ -10,7 +10,7 @@ const productList: { name: string; desc: string; tags: string[]; cat: string; im
     tags: ["Detox Glyphosate", "Digestion", "Immunity"],
     cat: "detox",
     image: "https://cdn.builder.io/api/v1/image/assets%2Fc6e1cf39d3fd4fad86856535878e1251%2F941889d4aae242c8a065e7d8f89d1e31?format=webp&width=800&height=1200",
-    price: 49.99,
+    price: 384.95,
     fullDesc: "Biome Medic is specially formulated to support your gut microbiome health. After years of exposure to glyphosate and other chemicals, your beneficial bacteria need support. This product combines powerful detoxifying ingredients with probiotic-supporting compounds.",
     benefits: ["Detoxifies glyphosate residues", "Rebuilds beneficial bacteria", "Restores microbiome balance", "Supports digestive health", "Enhances immune function"],
   },
