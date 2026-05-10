@@ -22,10 +22,10 @@ export function SiteNav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 bg-white shadow-sm ${
         scrolled
-          ? "bg-[color:var(--charcoal)]/90 backdrop-blur-md py-3"
-          : "bg-transparent py-5"
+          ? "backdrop-blur-md py-3"
+          : "py-5"
       }`}
     >
       <div className="container-x flex items-center justify-between">
@@ -40,7 +40,7 @@ export function SiteNav() {
             />
             <path d="M12 6v14" stroke="var(--gold)" strokeWidth="1.2" />
           </svg>
-          <span className={`font-display text-lg tracking-wide transition-colors ${scrolled ? "text-white" : "text-black"}`}>
+          <span className="font-display text-lg text-black tracking-wide">
             Wellness Fusion
           </span>
         </Link>
@@ -55,7 +55,7 @@ export function SiteNav() {
                 `text-sm transition-colors ${
                   isActive
                     ? "text-[color:var(--gold)]"
-                    : scrolled ? "text-white/85 hover:text-[color:var(--gold)]" : "text-black/85 hover:text-[color:var(--gold)]"
+                    : "text-black/85 hover:text-[color:var(--gold)]"
                 }`
               }
             >
@@ -71,7 +71,7 @@ export function SiteNav() {
         </nav>
 
         <button
-          className={`md:hidden transition-colors ${scrolled ? "text-white" : "text-black"}`}
+          className="md:hidden text-black"
           aria-label="Open menu"
           onClick={() => setOpen((o) => !o)}
         >
@@ -86,7 +86,7 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-[color:var(--charcoal)]/95 backdrop-blur-md border-t border-white/10">
+        <div className="md:hidden bg-white border-t border-border">
           <div className="container-x py-6 flex flex-col gap-4">
             {links.map((l) => (
               <Link
