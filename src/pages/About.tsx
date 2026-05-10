@@ -47,26 +47,31 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-24 container-x max-w-3xl">
-        <Reveal>
-          <p className="uppercase tracking-widest text-xs text-[color:var(--forest)] mb-3">Bio</p>
-          <h2 className="font-display text-4xl mb-6">A practitioner shaped by experience.</h2>
-          <div className="space-y-4 text-foreground/80 leading-relaxed">
-            <p>
-              Michael combines hands-on therapy with the science of whole-food nutrition
-              and the art of behavior change. His background in Physical Medicine and
-              Rehabilitation gives him a clinical lens on pain, movement, and recovery —
-              while his work as a Purium distributor and nutritional coach grounds his
-              advice in food that actually heals.
-            </p>
-            <p>
-              The result is a single practice that treats the whole person, not a
-              symptom. Whether you're recovering from injury, struggling with energy and
-              digestion, or rebuilding habits after a hard season — Michael meets you
-              where you are.
-            </p>
-          </div>
-        </Reveal>
+      <section className="py-24 container-x">
+        <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+          <Reveal>
+            <p className="uppercase tracking-widest text-xs text-[color:var(--forest)] mb-3">Bio</p>
+            <h2 className="font-display text-4xl mb-6">A practitioner shaped by experience.</h2>
+            <div className="space-y-4 text-foreground/80 leading-relaxed">
+              <p>
+                Michael combines hands-on therapy with the science of whole-food nutrition
+                and the art of behavior change. His background in Physical Medicine and
+                Rehabilitation gives him a clinical lens on pain, movement, and recovery —
+                while his work as a Purium distributor and nutritional coach grounds his
+                advice in food that actually heals.
+              </p>
+              <p>
+                The result is a single practice that treats the whole person, not a
+                symptom. Whether you're recovering from injury, struggling with energy and
+                digestion, or rebuilding habits after a hard season — Michael meets you
+                where you are.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <img src="https://cdn.builder.io/api/v1/image/assets%2Fc6e1cf39d3fd4fad86856535878e1251%2F9e953423d4624489b526dd6cb293ebfb?format=webp&width=800&height=1200" alt="Michael Iadarola" className="rounded-2xl w-full shadow-lg" />
+          </Reveal>
+        </div>
       </section>
 
       <section className="py-24 bg-[color:var(--cream)]">

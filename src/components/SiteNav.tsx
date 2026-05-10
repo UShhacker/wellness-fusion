@@ -39,7 +39,7 @@ export function SiteNav() {
             />
             <path d="M12 6v14" stroke="var(--gold)" strokeWidth="1.2" />
           </svg>
-          <span className="font-display text-lg text-cream tracking-wide">
+          <span className="font-display text-lg text-black tracking-wide">
             Wellness Fusion
           </span>
         </Link>
@@ -54,7 +54,7 @@ export function SiteNav() {
                 `text-sm transition-colors ${
                   isActive
                     ? "text-[color:var(--gold)]"
-                    : "text-cream/85 hover:text-[color:var(--gold)]"
+                    : "text-black/85 hover:text-[color:var(--gold)]"
                 }`
               }
             >
@@ -70,7 +70,7 @@ export function SiteNav() {
         </nav>
 
         <button
-          className="md:hidden text-cream"
+          className="md:hidden text-black"
           aria-label="Open menu"
           onClick={() => setOpen((o) => !o)}
         >
@@ -92,7 +92,7 @@ export function SiteNav() {
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="text-cream text-lg"
+                className="text-black text-lg"
               >
                 {l.label}
               </Link>

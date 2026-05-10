@@ -110,9 +110,9 @@ export default function Products() {
                       <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-[color:var(--forest)]/10 text-[color:var(--forest)]">{t}</span>
                     ))}
                   </div>
-                  <a href="tel:3212178228" className="btn-gold mt-6 text-center rounded-full px-5 py-2 text-sm font-medium">
-                    Inquire to Purchase
-                  </a>
+                  <Link to={`/products/${p.name.toLowerCase().replace(/\s+/g, "-")}`} className="btn-gold mt-6 text-center rounded-full px-5 py-2 text-sm font-medium">
+                    View Details
+                  </Link>
                 </div>
               </article>
             </Reveal>

@@ -46,7 +46,7 @@
   --forest: oklch(0.38 0.08 140);          /* #2D5016 */
   --cream: oklch(0.95 0.02 80);            /* #F5F0E8 */
   --charcoal: oklch(0.20 0 0);             /* #1C1C1C */
-  --gold: oklch(0.74 0.12 85);             /* #C8A84B */
+  --gold: oklch(0.72 0.18 60);             /* #E8A347 - Warm golden-orange from product image */
   --sage: oklch(0.66 0.07 140);            /* #7A9E6E */
 
   --background: var(--cream);
